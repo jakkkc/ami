@@ -414,6 +414,16 @@ body strong, body b { font-weight: 600; }
 .admin-oos-tag { border-radius: 2px; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.6rem; }
 .admin-hint { letter-spacing: 0.02em; }
 .admin-inline-form { border-radius: var(--radius-card); background: rgba(255, 255, 255, 0.02); }
+/* Keep every field inside the card on narrow phones (long file names and inputs must be able to shrink) */
+.admin-inline-form { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+.admin-product-form { grid-template-columns: minmax(0, 1fr); }
+.admin-inline-form > * { min-width: 0; max-width: 100%; }
+.admin-inline-form input,
+.admin-inline-form select,
+.admin-inline-form textarea { width: 100%; min-width: 0; max-width: 100%; }
+.admin-inline-form input[type="checkbox"] { width: auto; }
+.admin-file-row input[type="file"] { flex: 1 1 180px; }
+.admin-form-actions { flex-wrap: wrap; }
 .stats-card { padding: 1.8rem 1.2rem; border-top: 2px solid rgba(212, 175, 55, 0.5); }
 .stats-number { font-size: 2.6rem; font-weight: 500; }
 .stats-label { letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.66rem; }

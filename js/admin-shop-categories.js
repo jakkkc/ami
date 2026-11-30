@@ -35,8 +35,7 @@ function wireCategoryManager() {
 
     let imageUrl;
     if (file) {
-      const path = `${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
-      const { error: uploadError } = await supabaseClient.storage.from('shop-categories').upload(path, file);
+      const { path, error: uploadError } = await uploadImage('shop-categories', file);
       if (uploadError) {
         alert('Image upload failed: ' + uploadError.message);
         submitBtn.disabled = false;

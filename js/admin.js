@@ -135,8 +135,7 @@ function wireGalleryManager() {
     submitBtn.disabled = true;
     submitBtn.textContent = 'Uploading…';
 
-    const path = `${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
-    const { error: uploadError } = await supabaseClient.storage.from('gallery').upload(path, file);
+    const { path, error: uploadError } = await uploadImage('gallery', file);
 
     if (uploadError) {
       alert('Upload failed: ' + uploadError.message);
@@ -229,8 +228,7 @@ function wireProductManager() {
     submitBtn.textContent = 'Saving…';
 
     if (file) {
-      const path = `${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
-      const { error: uploadError } = await supabaseClient.storage.from('products').upload(path, file);
+      const { path, error: uploadError } = await uploadImage('products', file);
       if (uploadError) {
         alert('Image upload failed: ' + uploadError.message);
         submitBtn.disabled = false;
@@ -399,8 +397,7 @@ function wireBrandManager() {
 
     let imageUrl;
     if (file) {
-      const path = `${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
-      const { error: uploadError } = await supabaseClient.storage.from('brands').upload(path, file);
+      const { path, error: uploadError } = await uploadImage('brands', file);
       if (uploadError) {
         alert('Image upload failed: ' + uploadError.message);
         submitBtn.disabled = false;
